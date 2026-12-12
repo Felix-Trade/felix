@@ -18,7 +18,7 @@ codex plugin marketplace add Felix-Trade/felix
 codex plugin add felix@felix
 ```
 
-Then create your keys once, locally (read the terms it shows first):
+Then create your keys once, locally. Running this accepts the Felix terms at https://felix.trade/legal/terms.
 
 ```sh
 npx -y --package felix-mcp@2.0.152 felix-keys onboard --accept-terms --client none
