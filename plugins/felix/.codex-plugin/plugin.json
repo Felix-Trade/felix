@@ -1,0 +1,21 @@
+{
+  "name": "felix",
+  "version": "0.1.0",
+  "description": "Build, backtest, simulate, monitor and stop trading agents with Felix. Simulation first; real money only after your explicit confirmation.",
+  "author": { "name": "Felix", "url": "https://felix.trade" },
+  "homepage": "https://felix.trade",
+  "keywords": ["trading", "backtest", "agents", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Felix",
+    "shortDescription": "Build, backtest and simulate trading agents",
+    "longDescription": "Research markets, build a strategy, backtest it, run it as a simulation agent, then monitor and stop it. Real money only after your explicit confirmation. Research, not advice.",
+    "developerName": "Felix",
+    "category": "Finance",
+    "capabilities": ["Interactive"],
+    "websiteURL": "https://felix.trade",
+    "privacyPolicyURL": "https://felix.trade/legal/privacy",
+    "termsOfServiceURL": "https://felix.trade/legal/terms"
+  }
+}

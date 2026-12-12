@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Felix plugin demo</title>
+<style>
+:root{--bg:#090b0e;--surface:#16191e;--line:#262a31;--fg:#f5f7fa;--muted:#8a93a0;--chart:#c9daf8;--up:#38d9a0;--amber:#e9b44c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
+body{display:flex;align-items:center;justify-content:center;font:20px/1.5 ui-monospace,"SF Mono",Menlo,monospace}
+.win{width:1180px;height:640px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:40px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:8px;color:var(--muted);font-size:14px}
+.dot{width:11px;height:11px;border-radius:50%;background:#2c3139}.bar span{margin-left:10px}
+.bar b{margin-left:auto;color:var(--fg);font-weight:600;font-family:-apple-system,system-ui,sans-serif;letter-spacing:.2px}
+#log{flex:1;padding:26px 30px 22px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}#in{display:flex;flex-direction:column;gap:6px}
+.u{color:var(--fg)}.u:before{content:"> ";color:var(--muted)}
+.s{color:var(--chart)}.s:before{content:"skill  ";color:var(--muted)}
+.t{color:var(--muted);font-size:17px}.t:before{content:"  tool  "}
+.a{color:var(--fg);font-family:-apple-system,system-ui,sans-serif;font-size:20px;padding:4px 0 12px 0}
+.a em{font-style:normal;color:var(--chart)}.a i{font-style:normal;color:var(--amber)}
+.line{opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}.line.on{opacity:1;transform:none}
+.cap{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:var(--muted);font:15px -apple-system,system-ui,sans-serif}
+</style></head><body>
+<div class="win"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>terminal</span><b>felix plugin</b></div><div id="log"><div id="in"></div></div></div>
+<div class="cap">Replay of a real session. Simulated money. Research, not advice.</div>
+<script>
+const S=[
+ ["u","Build a strategy: buy BTC when 4h RSI drops below 30, only above the 200 bar average. 6% target, 3% stop, $50 a trade."],
+ ["s","felix:build-strategy"],["t","generate_strategy"],
+ ["a","Strategy <em>BTC RSI dip 4h</em> is ready. Entry: RSI(14) crosses below 30 above the 200 bar average. Exits at +6% or -3%, checked every 4 hours."],
+ ["u","Backtest it."],["s","felix:backtest"],["t","backtest  BTC  4h  1 year"],
+ ["a","Simulated, Dec 2025 to Dec 2026: 2 trades, +0.07%, max drawdown 0.3%. Fees 12.5 bps and slippage 2 bps per side included. <i>Only 2 closed trades: too few to judge.</i>"],
+ ["u","Run it with a $50 budget."],["s","felix:deploy-simulation"],["t","deploy_agent  budget $50  simulation"],
+ ["a","Agent <em>BTC RSI dip 4h</em> is running in simulation. $50 position cap, $50 daily loss limit."],
+ ["u","How is it doing?"],["s","felix:monitor"],["t","agent_status  get_agent_log"],
+ ["a","Running. Last decision: hold, \"Waiting for rule\". No trades yet."],
+ ["u","Stop it."],["s","felix:stop"],["t","list_agents"],
+ ["a","Stop <em>BTC RSI dip 4h</em> (simulation)? yes or no"],
+ ["u","yes"],["t","stop_agent"],["a","Stopped. No open positions."]
+];
+const box=document.getElementById("log"),log=document.getElementById("in");const room=()=>box.clientHeight-48;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeLine(el,text){el.classList.add("on");for(let i=1;i<=text.length;i++){el.textContent=text.slice(0,i);await wait(text.length>40?16:45);}}
+(async()=>{await wait(600);for(const [k,txt] of S){const el=document.createElement("div");el.className=k+" line";log.appendChild(el);
+ if(k==="u"){await typeLine(el,txt);await wait(250);} else {k==="a"?el.innerHTML=txt:el.textContent=txt;await wait(30);el.classList.add("on");await wait(k==="a"?2150:450);}
+ while(log.offsetHeight>room()&&log.children.length>1)log.removeChild(log.firstChild);}
+ document.title="done";})();
+</script></body></html>

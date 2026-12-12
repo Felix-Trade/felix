@@ -1,0 +1,13 @@
+{
+  "name": "felix",
+  "owner": { "name": "Felix", "url": "https://felix.trade" },
+  "metadata": { "description": "Felix trading tools for Claude Code: research markets, build and backtest strategies, run agents in simulation, monitor and stop them." },
+  "plugins": [
+    {
+      "name": "felix",
+      "source": "./plugins/felix",
+      "description": "Build, backtest, simulate, monitor and stop trading agents with Felix.",
+      "category": "finance"
+    }
+  ]
+}

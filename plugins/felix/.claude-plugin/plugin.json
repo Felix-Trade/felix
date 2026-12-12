@@ -1,0 +1,8 @@
+{
+  "name": "felix",
+  "version": "0.1.0",
+  "description": "Build, backtest, simulate, monitor and stop trading agents with Felix. Simulation first; real money only after your explicit confirmation.",
+  "author": { "name": "Felix", "url": "https://felix.trade" },
+  "homepage": "https://felix.trade",
+  "keywords": ["trading", "backtest", "agents", "mcp"]
+}
