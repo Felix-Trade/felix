@@ -447,8 +447,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); out
     if (!c || typeof c !== "object" || typeof c.tool !== "string" || !Object.prototype.hasOwnProperty.call(ORDER_TOOLS, c.tool)) return false;
     var a = c.arguments;
     if (!a || typeof a !== "object" || Array.isArray(a)) return false;
-    var shown = num(d.size_usd), sent = num(a.size_usd);
-    if (shown === null || sent === null || shown <= 0 || shown.toFixed(2) !== sent.toFixed(2)) return false;
+    // Exact match on finite JS numbers only: no strings ("0xFA", "2.5e2"), no rounding to cents.
+    var shown = d.size_usd, sent = a.size_usd;
+    if (typeof shown !== "number" || typeof sent !== "number" || !Number.isFinite(shown) || !Number.isFinite(sent) || shown <= 0 || sent !== shown) return false;
     if (a.side != null && (d.side == null || !sameText(a.side, d.side))) return false;
     var market = a.instrument != null ? a.instrument : a.market;
     if (market != null && (d.market == null || !sameText(market, d.market))) return false;

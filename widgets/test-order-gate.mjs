@@ -28,6 +28,12 @@ const bad = {
   "size missing": { tool: "place_order", arguments: { preview_id: "p1" } },
   "size differs": { tool: "place_order", arguments: { size_usd: 2500 } },
   "size string junk": { tool: "place_order", arguments: { size_usd: "250x" } },
+  "size numeric string": { tool: "place_order", arguments: { size_usd: "250" } },
+  "size hex string": { tool: "place_order", arguments: { size_usd: "0xFA" } },
+  "size exponent string": { tool: "place_order", arguments: { size_usd: "2.5e2" } },
+  "size sub-cent drift": { tool: "place_order", arguments: { size_usd: 250.004 } },
+  "size Infinity": { tool: "place_order", arguments: { size_usd: Infinity } },
+  "size NaN": { tool: "place_order", arguments: { size_usd: NaN } },
   "side differs": { tool: "place_order", arguments: { size_usd: 250, side: "sell" } },
   "market differs": { tool: "place_order", arguments: { size_usd: 250, instrument: "ETH-USD" } },
   "market key differs": { tool: "place_order", arguments: { size_usd: 250, market: "SOL-USD" } },
@@ -40,7 +46,9 @@ for (const [name, c] of Object.entries(bad)) t(`reject: ${name}`, () => {
   const h = html(d); assert.match(h, /data-act="review" disabled>/); assert.match(h, /does not match this preview/);
 });
 t("shown size missing rejects", () => assert.equal(W.confirmCheck({ ...base, size_usd: null }), false));
-t("place_manual_order allowed", () => assert.equal(W.confirmCheck({ ...base, confirm: { tool: "place_manual_order", arguments: { size_usd: "250.00" } } }), true));
+t("shown size as string rejects", () => assert.equal(W.confirmCheck({ ...base, size_usd: "250" }), false));
+t("place_manual_order allowed", () => assert.equal(W.confirmCheck({ ...base, confirm: { tool: "place_manual_order", arguments: { size_usd: 250 } } }), true));
+t("fractional exact size allowed", () => assert.equal(W.confirmCheck({ ...base, size_usd: 12.5, confirm: { tool: "place_order", arguments: { size_usd: 12.5 } } }), true));
 t("no confirm object rejects", () => assert.equal(W.confirmCheck({ ...base, confirm: undefined }), false));
 t("actions disabled shows no button", () => assert.doesNotMatch(html({ ...base, mode: "paper", actions_enabled: false }), /data-act="review"/));
 assert.equal(calls.length, 0);

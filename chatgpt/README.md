@@ -27,8 +27,8 @@ Safety built into the templates:
 - Stopping an agent takes two clicks. Only a simulation order (mode exactly `paper`) sends in one click. Every other
   mode, including a missing or unknown one and `live_mock`, needs the exact size typed, and a live one says "real money"
   in plain words. A preview is blocked after it expires.
-- The order card sends only `place_order` or `place_manual_order`, and only when `confirm.arguments.size_usd` equals the
-  size shown (and `side` and `instrument` or `market`, when present, match the card). Otherwise the button stays
+- The order card sends only `place_order` or `place_manual_order`, and only when `confirm.arguments.size_usd` is a JSON number exactly
+  equal to the size shown (no strings, no rounding) (and `side` and `instrument` or `market`, when present, match the card). Otherwise the button stays
   disabled. The server should always return `size_usd` in `confirm.arguments`.
 - Mode labels: Simulation (`paper`), Live, Live test (`live_mock`). An unknown mode shows "Mode unknown", never
   Simulation.

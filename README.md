@@ -1,7 +1,5 @@
 # Felix for AI chat clients
 
-Local build. Not published, not submitted to any directory.
-
 - `widgets/` ChatGPT widget templates and a gallery with fictional data: `node widgets/build.mjs`, then open
   `widgets/dist/gallery.html`.
 - `chatgpt/` how the hosted Felix MCP links each tool to its widget.
@@ -18,16 +16,18 @@ Create your keys once, locally, before first use (read the terms it shows first)
 npx -y --package felix-mcp@2.0.152 felix-keys onboard --accept-terms --client none
 ```
 
-Install in Claude Code from a local checkout:
+Install in Claude Code:
 
 ```sh
-claude plugin marketplace add ./
+claude plugin marketplace add Felix-Trade/felix
 claude plugin install felix@felix
 ```
 
-Install in Codex from a local checkout:
+Install in Codex:
 
 ```sh
-codex plugin marketplace add ./
+codex plugin marketplace add Felix-Trade/felix
 codex plugin add felix@felix
 ```
+
+From a local checkout, pass `./` instead of `Felix-Trade/felix`.
